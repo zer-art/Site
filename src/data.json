@@ -7,6 +7,7 @@
     "address": "WZ-114B Naraina village",
     "linkedin": "linkedin.com/in/pawan-parida-60134b276",
     "github": "github.com/zer-art",
+    "leetcode": "leetcode.com/u/u3uaVEi1eF/",
     "website": "zer-art.github.io/portfolio-neo/",
     "default_config": {
       "theme": "modern",
@@ -25,7 +26,18 @@
         "degree": "MCA",
         "field": "Computer Software Engineering",
         "duration": "Aug 2026 - Sep 2028",
-        "description": "Enrolled in the two-year Master of Computer Applications program in Software Engineering, applying computing fundamentals to conceptualize advanced computing models and solve complex problems. Developing hands-on expertise with modern tools to design, implement, and evaluate systems for industry needs, with a focus on AI/ML, data analytics, software project management, and software architecture."
+        "description": "Enrolled in the two-year Master of Computer Applications program in Software Engineering, applying computing fundamentals to conceptualize advanced computing models and solve complex problems. Developing hands-on expertise with modern tools to design, implement, and evaluate systems for industry needs, with a focus on AI/ML, data analytics, software project management, and software architecture.",
+        "coursework": [
+          "Database Management System",
+          "Computer Organization and Architecture",
+          "Software Engineering",
+          "Data Structure and Algorithm",
+          "Object Oriented Programming",
+          "Data Communication and Networking",
+          "Operating Systems",
+          "AI and Machine Learning",
+          "Data Analytics"
+        ]
       },
       {
         "institution": "DSEU Rajokri Campus",
@@ -666,7 +678,6 @@
       "custom_summary_text": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028), and Contributor to Google DeepMind, Kornia, and Open Climate Fix. Expert in building low-latency AI applications (<100ms) with a focus on Computer Vision, Differentiable Programming, and Deep Learning. Recognized as a Regional Finalist in the Delhi Startup Yuva Festival for RailFlow AI and winner of the DSEU Rajokri Campus Hackathon. Proven track record of optimizing data pipelines and reducing report generation times by 95% while deploying scalable, high-impact ML solutions.",
       "projects": {
         "AIVOX (AI Interview Coach)": "default",
-        "Automated SQL Query & Reporting System": "default",
         "Pneumonia Detection": "default"
       },
       "open_source_enabled": true,
@@ -728,7 +739,6 @@
       "summary_type": "preset",
       "summary_key": "ai_dev",
       "projects": {
-        "News Research & Synthesis Agent": "default",
         "Automated SQL Query & Reporting System": "default",
         "Pneumonia Detection": "default"
       },
@@ -780,7 +790,6 @@
       "custom_summary_text": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028), and Contributor to Google DeepMind, Kornia, and Open Climate Fix. Expert in building low-latency AI applications (<100ms) and LLM Agents with a focus on Computer Vision, Differentiable Programming, and Deep Learning. Recognized as a Regional Finalist in the Delhi Startup Yuva Festival for RailFlow AI and winner of the DSEU Rajokri Campus Hackathon. Proven track record of engineering scalable RAG architectures and reducing latency by 95% while deploying production-ready ML solutions.",
       "projects": {
         "AIVOX (AI Interview Coach)": "default",
-        "News Research & Synthesis Agent": "default",
         "Healthcare Chatbot": "default"
       },
       "open_source_enabled": true,
@@ -837,9 +846,7 @@
       "custom_summary_text": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028), with a strong foundation in optimizing complex workflows, engineering robust data pipelines, and ensuring system efficiency. Proven ability to reduce process latency (e.g., accelerating report generation by 95% and reducing reporting latency to under 2.1 seconds) and automate manual analysis with high accuracy. Seeking Operations Analyst roles to leverage analytical skills, technical proficiency, and a risk-mitigation mindset to ensure seamless transaction processing, accurate reporting, and continuous process reengineering.",
       "projects": {
         "Automated SQL Query & Reporting System": "gs_operations",
-        "News Research & Synthesis Agent": "gs_operations",
-        "Issuedesk Bot": "gs_operations",
-        "Spam Detection using BERT": "gs_operations"
+        "Issuedesk Bot": "gs_operations"
       },
       "open_source_enabled": false,
       "open_source": [],
