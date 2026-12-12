@@ -1,0 +1,23 @@
+@page {
+    margin: 2.0cm;
+    size: A4;
+}
+
+body {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1em;
+    text-align: justify;
+}
+
+strong {
+    font-weight: bold;
+}

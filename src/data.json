@@ -14,8 +14,8 @@
       "show_projects": true
     },
     "custom_summaries": {
-      "data_analytics": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028). Expert in Python (Pandas, NumPy), SQL, and Data Visualization. Seeking full-time roles to leverage skills in predictive modeling and automated reporting. Core Contributor to Google DeepMind and Kornia libraries. Proven ability to optimize data pipelines and reduce retrieval times by 95%.\n",
-      "ai_engineer": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028). Specializing in Deep Learning, Differentiable Programming, and LLM Agents. Seeking AI Engineering roles. Core Contributor to Google DeepMind (Optax, MuJoCo) and Kornia libraries. Experienced in building low-latency AI agents (<100ms latency) and optimizing production ML workflows.\n",
+      "data_analytics": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028). Expert in Python (Pandas, NumPy), SQL, and Data Visualization. Seeking full-time roles to leverage skills in predictive modeling and automated reporting. Core Contributor to Google DeepMind and Kornia libraries. Proven ability to optimize data pipelines and reduce retrieval times by 95%.",
+      "ai_engineer": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028). Specializing in Deep Learning, Differentiable Programming, and LLM Agents. Seeking AI Engineering roles. Core Contributor to Google DeepMind (Optax, MuJoCo) and Kornia libraries. Experienced in building low-latency AI agents (<100ms latency) and optimizing production ML workflows.",
       "ai_dev": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028). Specializing in AI/ML development, dataset preprocessing, and Generative AI solutions. Proven experience in cleaning/preprocessing datasets, performing EDA, and building/testing automated systems using Python (NumPy, Pandas, Scikit-learn, Matplotlib). Core contributor to Google DeepMind and Kornia libraries, leveraging Git/GitHub for version control to deliver robust production-ready code."
     },
     "summary": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028), and core open-source contributor to Google DeepMind (Optax, MuJoCo) and Kornia. Expert in building high-performance, low-latency AI applications (<100ms) with a strong focus on Computer Vision, Differentiable Programming, and Large Language Models (LLMs). Proven track record of optimizing data pipelines, engineering scalable RAG architectures, and deploying end-to-end Machine Learning solutions using Python, SQL, and FastAPI. Adept at translating complex raw datasets into actionable strategic insights. Seeking AI Engineering or Data Analytics roles to drive innovation and data-informed decision-making in high-impact environments.\n",
@@ -52,7 +52,7 @@
           "Data Analysis",
           "Advance Excel",
           "Data Structure and Algorithm",
-          "Discrete Mathmatics",
+          "Discrete Mathematics",
           "Statistical Modeling",
           "Machine Learning",
           "Database Management (SQL)",
@@ -60,8 +60,8 @@
           "Power BI"
         ],
         "achievements": [
-          "DSEU RIT Campus Hackthon 2025 1st place winner [Link](https://www.linkedin.com/posts/pawan-parida-60134b276_hackathon-winner-dseu-activity-7409801315503017984-Xgg0?utm_source=share&utm_medium=member_desktop&rcm=ACoAAENTlaEB49ZUCvBQwO0amZN6fR6q7QFHvTI)",
-          "Selected in Delhi Startup Yuva Festival 2025 - 2026 [Link](https://www.linkedin.com/posts/pawan-parida-60134b276_railflowai-visioncraft-dseu-activity-7408714159888195584-YHzT?utm_source=share&utm_medium=member_desktop&rcm=ACoAAENTlaEB49ZUCvBQwO0amZN6fR6q7QFHvTI)",
+          "DSEU RIT Campus Hackathon 2025 1st place winner [Link](https://www.linkedin.com/posts/pawan-parida-60134b276_hackathon-winner-dseu-activity-7409801315503017984-Xgg0)",
+          "Selected in Delhi Startup Yuva Festival 2025 - 2026 [Link](https://www.linkedin.com/posts/pawan-parida-60134b276_railflowai-visioncraft-dseu-activity-7408714159888195584-YHzT)",
           "DSEU RIT Campus Badminton 2025 2nd place winner"
         ]
       }
@@ -71,23 +71,22 @@
         "organization": "Edunet Foundation",
         "location": "New Delhi, India",
         "position": "Project Intern",
-        "link": "https://www.linkedin.com/in/pawan-parida-60134b276/overlay/1748663591740/single-media-viewer/?profileId=ACoAAENTlaEB49ZUCvBQwO0amZN6fR6q7QFHvTI",
+        "link": "https://www.linkedin.com/in/pawan-parida-60134b276/overlay/1748663591740/single-media-viewer/",
         "duration": "APR 2025 - MAY 2025",
         "achievements": [
           "Processed and analyzed **2,000+ agricultural soil samples** using **Pandas** and **Jupyter Notebook**, implementing a **Decision Tree algorithm** via **scikit-learn** to optimize fertilizer ratios and reduce chemical waste by **~15%**.",
-          "Deployed a **Streamlit dashboard** ([Demo](https://www.linkedin.com/posts/pawan-parida-60134b276_machinelearning-datascience-agriculturetech-activity-7330211883410432000-NwYd?utm_source=share&utm_medium=member_desktop&rcm=ACoAAENTlaEB49ZUCvBQwO0amZN6fR6q7QFHvTI)) to visualize crop viability, cutting interpretation time by **40%**."
+          "Deployed a **Streamlit dashboard** ([Demo](https://www.linkedin.com/posts/pawan-parida-60134b276_machinelearning-datascience-agriculturetech-activity-7330211883410432000-NwYd)) to visualize crop viability, cutting interpretation time by **40%**."
         ]
       },
       {
         "organization": "UptoSkills",
         "location": "Delhi, India (Remote)",
         "position": "AI/ML Intern",
-        "link": "https://www.linkedin.com/in/pawan-parida-60134b276/edit/forms/position/2952384748/",
         "duration": "Feb 2026 - Jun 2026",
         "achievements": [
           "Built secure **REST APIs** and backend logic using **Fernet-encrypted payload storage** and JSON packaging for live meetings.",
           "Developed a Gemini-powered **CaptionGen** app with robust output parsing and **Pydantic validation**.",
-          "Built a **Document Generator**, **Sentiment Analysis pipeline**, and a **CustomCanva_AI** **AI recap review system**."
+          "Built a **Document Generator**, **Sentiment Analysis pipeline**, and a **CustomCanva_AI** AI recap review system."
         ]
       }
     ],
@@ -95,7 +94,7 @@
       "Programming_Languages": [
         "Python",
         "SQL",
-        "c",
+        "C",
         "C++",
         "JavaScript",
         "Java",
@@ -110,7 +109,6 @@
         "Express.js",
         "Flask",
         "Django",
-        "React.js",
         "React",
         "React Native",
         "Bootstrap",
@@ -129,15 +127,14 @@
         "ML",
         "NLP"
       ],
-      "Computer_Vision,NLP_and_LLMs": [
+      "Computer_Vision,_NLP_and_LLMs": [
         "OpenCV",
         "Kornia",
         "deepface",
         "RAG Pipelines",
         "LangChain",
         "Langgraph",
-        "NLTK",
-        "n8n"
+        "NLTK"
       ],
       "DevTools": [
         "Docker",
@@ -182,7 +179,7 @@
         ],
         "date": "September 2025",
         "association": "DSEU Delhi Skill Entrepreneurship University",
-        "description": "Real-time interview coaching platform integrating AI technologies for comprehensive interview preparation.\n",
+        "description": "Real-time interview coaching platform integrating AI technologies for comprehensive interview preparation.",
         "achievements": [
           "Built **Groq/Whisper** pipeline with **<100ms** latency, integrating **MediaPipe** at **32 FPS** for visual cues.",
           "Optimized **FastAPI** backend for high concurrency, reducing report generation times by **95%**."
@@ -204,7 +201,7 @@
         "roles": [
           "ai_engineer"
         ],
-        "description": "Autonomous Generative AI research agent using LangChain and optimized RAG pipelines for synthesizing insights from concurrent sources.\n",
+        "description": "Autonomous Generative AI research agent using LangChain and optimized RAG pipelines for synthesizing insights from concurrent sources.",
         "achievements": [
           "Engineered scalable **RAG pipeline** synthesizing 50+ sources with 88.3% accuracy (NDCG@5) using LLMs.",
           "Optimized custom prompts and async workflows, reducing research time from hours to <2.1 seconds."
@@ -237,7 +234,7 @@
           "data_analytics",
           "ai_engineer"
         ],
-        "description": "Machine Learning classification and EDA pipeline for preprocessing, cleaning, and categorizing unstructured text datasets.\n",
+        "description": "Machine Learning classification and EDA pipeline for preprocessing, cleaning, and categorizing unstructured text datasets.",
         "achievements": [
           "Preprocessed text datasets with **Pandas** & **NumPy**, achieving 98.45% accuracy across 25+ categories via **Scikit-learn**.",
           "Performed EDA using **Matplotlib** to identify skill trends, saving 12+ hours/week of manual analysis."
@@ -265,7 +262,7 @@
           "data_analytics"
         ],
         "github": "https://github.com/zer-art/LLM-Projects/tree/main/Mysql-database-chatbot",
-        "description": "Generative AI Natural Language to SQL engine and data reporting interface for instant data access.\n",
+        "description": "Generative AI Natural Language to SQL engine and data reporting interface for instant data access.",
         "achievements": [
           "Engineered Text-to-SQL engine with **Gemini LLM**, achieving 91.2% accuracy across complex schemas.",
           "Used **Streamlit** & **Pandas** to visualize reporting, reducing generation from 10 minutes to <1 second across 500+ queries."
@@ -296,7 +293,7 @@
           "ai_engineer"
         ],
         "github": "https://github.com/zer-art/Computer-Vision-Projects/tree/pneumonia-detection-import/pneumonia-detection",
-        "description": "CNN-based medical diagnostic system for pneumonia detection from chest X-rays.\n",
+        "description": "CNN-based medical diagnostic system for pneumonia detection from chest X-rays.",
         "achievements": [
           "Trained and optimized a **CNN** on chest X-rays, achieving 91.3% validation accuracy and minimizing false negatives.",
           "Deployed the final model via **FastAPI** for low-latency, real-time inference."
@@ -320,7 +317,7 @@
         ],
         "date": "Jun 2025",
         "github": "https://github.com/zer-art/ML_PROJECTS/tree/main/Helthcare-app",
-        "description": "Context-aware medical assistant using vector search and generative AI.\n",
+        "description": "Context-aware medical assistant using vector search and generative AI.",
         "achievements": [
           "Implemented RAG architecture with Pinecone vector database, achieving <100ms semantic search latency.",
           "Integrated Gemini for context-aware medical Q&A with verified knowledge sources."
@@ -338,7 +335,7 @@
         ],
         "date": "May 2025",
         "github": "https://github.com/zer-art/ML_PROJECTS/tree/main/Crop%20and%20fertilizer%20Recomendation",
-        "description": "Predictive Machine Learning model and visualization system for optimal crop and fertilizer selection.\n",
+        "description": "Predictive Machine Learning model and visualization system for optimal crop and fertilizer selection.",
         "achievements": [
           "Preprocessed 2,000+ soil samples using **Pandas** & **NumPy** to prepare features for training.",
           "Developed **Scikit-learn** Decision Tree models (99.7% accuracy), reducing chemical waste by ~15%.",
@@ -357,7 +354,7 @@
         ],
         "date": "April 2025",
         "github": "https://github.com/zer-art/NLP_PROJECTS/tree/main/SPAM_DETECTION_USING_BERT",
-        "description": "Robust spam classifier using BERT transformers.\n",
+        "description": "Robust spam classifier using BERT transformers.",
         "achievements": [
           "Fine-tuned pre-trained **BERT transformers** for spam classification, achieving **97.7% Accuracy** on text datasets.",
           "Achieved **0% False Positives** through threshold optimization, ensuring critical communications are never blocked."
@@ -384,7 +381,7 @@
           "ai_engineer"
         ],
         "date": "April 2025",
-        "description": "Deep learning model to classify handwritten digits using the MNIST dataset.\n",
+        "description": "Deep learning model to classify handwritten digits using the MNIST dataset.",
         "achievements": [
           "Implemented a high-performance **MLP** in **Keras**, achieving **98.2% test accuracy** on the standard MNIST dataset.",
           "Designed custom neural network architectures and performed hyperparameter tuning to optimize model convergence."
@@ -401,7 +398,7 @@
           "data_analytics",
           "ai_engineer"
         ],
-        "description": "Intelligent Decision Support System for Indian Railways train scheduling.\n",
+        "description": "Intelligent Decision Support System for Indian Railways train scheduling.",
         "github": "https://github.com/zer-art/Railflow",
         "achievements": [
           "Optimized scheduling logic using **RL** and Operations Research, reducing scheduling computation times to **<50ms**.",
@@ -449,41 +446,6 @@
             ]
           }
         }
-      },
-      {
-        "name": "Lovable Clone",
-        "description": "No description provided.",
-        "github": "https://github.com/zer-art/lovable-clone",
-        "tags": [],
-        "achievements": [
-          "Python 3.11 or higher",
-          "[uv](https://github.com/astral-sh/uv) (Python package manager)",
-          "Docker (optional, for containerized deployment)"
-        ],
-        "date": "December 2025"
-      },
-      {
-        "name": "Portfolio Neo",
-        "description": "No description provided.",
-        "github": "https://github.com/zer-art/portfolio-neo",
-        "tags": [],
-        "achievements": [
-          "[@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh",
-          "[@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh"
-        ],
-        "date": "December 2025"
-      },
-      {
-        "name": "Mockout",
-        "description": "No description provided.",
-        "github": "https://github.com/zer-art/MockOut",
-        "tags": [],
-        "achievements": [
-          "**Subject Coverage**: Questions from Computer Science, Mathematics, and Logical Reasoning.",
-          "**Randomized Questions**:",
-          "36 Computer Science questions"
-        ],
-        "date": "February 2026"
       }
     ],
     "open_source": [
@@ -533,15 +495,6 @@
         "url": "https://github.com/kornia/kornia/issues/3473"
       },
       {
-        "project": "google-deepmind/formal-conjectures",
-        "title": "Formalize Erdős Problem 1107",
-        "date": "December 2025",
-        "pr_number": "#1304",
-        "comments": 11,
-        "description": "Formalized Erdős Problem 1107 and definitions for r-powerful numbers in the Lean proof assistant.",
-        "changes": "+52 -0 lines"
-      },
-      {
         "project": "google-deepmind/mujoco_warp",
         "title": "Add Implicit Integrator and RNE Derivative Support",
         "pr_number": "#912",
@@ -557,24 +510,6 @@
         "date": "December 2025",
         "status": "Completed",
         "description": "Co-authored differentiable Mutual Information loss and resolved PyTorch tensor broadcasting issues."
-      },
-      {
-        "project": "completementgaga/kornia",
-        "title": "test: verify batch consistency (reproduces RuntimeError)",
-        "pr_number": "#2",
-        "date": "December 2025",
-        "status": "Closed",
-        "description": "Created tests to reproduce and document batch processing failures in mutual information loss.",
-        "url": "https://github.com/completementgaga/kornia/pull/2"
-      },
-      {
-        "project": "completementgaga/kornia",
-        "title": "feat: replace torch-kde with native PyTorch polynomial kernel",
-        "pr_number": "#1",
-        "date": "December 2025",
-        "status": "Closed",
-        "description": "Replaced external torch-kde dependency with native PyTorch mutual information kernel.",
-        "url": "https://github.com/completementgaga/kornia/pull/1"
       },
       {
         "project": "openclimatefix/global-solar-dataset",
@@ -602,13 +537,6 @@
         "status": "Closed",
         "description": "Completed Lean formalization of Erdős Problem 1107 involving r-powerful numbers.",
         "url": "https://github.com/google-deepmind/formal-conjectures/pull/1327"
-      },
-      {
-        "project": "JdeRobot/RoboticsAcademy",
-        "title": "fix: correct broken link for digit classifier exercise",
-        "date": "November 2025",
-        "status": "Merged",
-        "description": "Fixed broken documentation link for the digit classifier exercise tutorial."
       },
       {
         "project": "google-deepmind/optax",

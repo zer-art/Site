@@ -1,139 +1,109 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Base Reset ─────────────────────────────────────────────────── */
-@layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-hover: #18181c;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #34d399;
+  --accent-muted: rgba(52, 211, 153, 0.12);
+  --scrollbar-track: #09090b;
+  --scrollbar-thumb: #27272a;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
 
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+}
+
+@layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
   }
 
   body {
-    font-family: 'Inter', sans-serif;
-    background-color: #000000;
-    color: #d4d4d4;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #4ade80;
-    color: #000;
+    background-color: var(--accent);
+    color: #09090b;
   }
 
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #0a0a0a;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #333;
-    border-radius: 3px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #4ade80;
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
-/* ─── Custom Component Classes ───────────────────────────────────── */
-@layer components {
-
-  /* Agency card — dark glass card */
-  .agency-card {
-    @apply bg-[#0d0d0d] border border-white/5 rounded-2xl transition-all duration-300;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  .agency-card:hover {
-    @apply border-white/10 shadow-[0_0_40px_rgba(74,222,128,0.05)];
-  }
-
-  /* ── Pill Button (filled / primary) ── */
-  .btn-pill {
-    @apply inline-flex items-center gap-0 bg-[#4ade80] text-black font-bold text-sm rounded-full
-           hover:bg-[#86efac] transition-all duration-300 overflow-hidden pl-6;
-  }
-  .btn-pill-text {
-    @apply pr-4 py-3;
-  }
-  .btn-pill-icon {
-    @apply w-10 h-10 rounded-full bg-black text-white flex items-center justify-center shrink-0
-           transition-transform duration-300 group-hover:rotate-45;
-  }
-
-  /* ── Pill Button (outline / secondary) ── */
-  .btn-pill-outline {
-    @apply inline-flex items-center gap-0 bg-transparent border border-white/20 text-white font-bold text-sm
-           rounded-full hover:border-white/40 transition-all duration-300 overflow-hidden pl-6;
-  }
-  .btn-pill-outline-text {
-    @apply pr-4 py-3;
-  }
-  .btn-pill-outline-icon {
-    @apply w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0
-           transition-transform duration-300 group-hover:rotate-45 group-hover:bg-[#4ade80] group-hover:text-black;
-  }
-
-  /* ── Tag badges ── */
-  .tag-badge {
-    @apply px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-neutral-400
-           border border-white/10 hover:border-emerald-400/40 hover:text-emerald-400 transition-colors;
-  }
-
-  /* ── Section label ── */
-  .section-label {
-    @apply text-emerald-400 font-bold tracking-[0.2em] text-xs uppercase mb-4 block;
-  }
-
-  /* ── Section heading ── */
-  .section-heading {
-    @apply text-4xl md:text-5xl font-black text-white leading-tight;
-  }
-
-  /* ── Timeline line ── */
-  .timeline-line {
-    @apply absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-400/50 via-emerald-400/10 to-transparent;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* ─── Global Utilities ───────────────────────────────────────────── */
-@layer utilities {
-  .text-gradient-green {
-    @apply bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent;
-  }
-  .glow-green {
-    box-shadow: 0 0 40px rgba(74, 222, 128, 0.15);
-  }
+.skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  background-color: var(--accent);
+  color: #09090b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-/* ─── Floating pill animations (Hero section stat badges) ────────── */
-@keyframes floatA {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-10px); }
-}
-@keyframes floatB {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-14px); }
-}
-@keyframes floatC {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-8px); }
-}
-@keyframes floatD {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-12px); }
+.skip-link:focus {
+  inset-block-start: 1rem;
 }
 
-.float-a { animation: floatA 4s ease-in-out infinite; }
-.float-b { animation: floatB 5s ease-in-out infinite 0.8s; }
-.float-c { animation: floatC 4.5s ease-in-out infinite 1.5s; }
-.float-d { animation: floatD 3.8s ease-in-out infinite 0.4s; }
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-strong);
+}
+
+/* Subtle dot-grid backdrop for hero */
+.hero-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

@@ -1,0 +1,130 @@
+@page {
+    margin: 0.45cm 0.55cm;
+    size: A4;
+}
+
+body {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 8.8pt;
+    line-height: 1.18;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+    color: #2c3e50;
+    border-bottom: 1.5px solid #2c3e50;
+    padding-bottom: 2.5px;
+    margin-bottom: 6px;
+    margin-top: 0;
+    font-size: 13.5pt;
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    color: #2c3e50;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 2px;
+    margin-top: 7px;
+    margin-bottom: 3.5px;
+    font-size: 10.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+h3 {
+    color: #34495e;
+    margin-top: 5px;
+    margin-bottom: 1.2px;
+    font-size: 9.8pt;
+    font-weight: bold;
+    line-height: 1.18;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+p {
+    margin-top: 1px;
+    margin-bottom: 1.8px;
+    text-align: justify;
+}
+
+p.contact {
+    text-align: left;
+}
+
+ul {
+    margin-top: 1px;
+    padding-left: 18px;
+    margin-bottom: 1.8px;
+}
+
+li {
+    margin-bottom: 0.3px;
+    line-height: 1.22;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+strong {
+    color: #000;
+    font-weight: 600;
+}
+
+a {
+    color: #2980b9;
+    text-decoration: none;
+    font-size: 0.95em;
+}
+
+.skills-columns {
+    column-count: 2;
+    column-gap: 30px;
+    margin-bottom: 4px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.skills-columns ul {
+    margin: 0;
+    padding-left: 14px;
+}
+
+.achievements-label {
+    margin-top: 1px;
+    margin-bottom: 1px;
+    padding-left: 18px;
+}
+
+.education-achievements {
+    column-count: 2;
+    column-gap: 20px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.education-achievements ul {
+    margin: 0;
+    padding-left: 15px;
+}
+
+.certifications-columns {
+    column-count: 2;
+    column-gap: 20px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.certifications-columns ul {
+    margin: 0;
+    padding-left: 15px;
+}

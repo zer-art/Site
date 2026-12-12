@@ -12,11 +12,21 @@ dist
 dist-ssr
 *.local
 
-# Editor directories and files
+# Pixi & Python
+.pixi/*
+!.pixi/config.toml
+__pycache__/
+.env
+
+# Private / generated build outputs
+output/
+
+# Editor & OS files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+*.DS_Store
 *.suo
 *.ntvs*
 *.njsproj

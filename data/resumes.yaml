@@ -1,0 +1,204 @@
+resumes:
+  PythonDev:
+    summary_type: custom
+    summary_key: null
+    custom_summary_text: "B.Sc. Data Analytics graduate (2026), currently pursuing MCA
+      in Software Engineering at USICT (2026-2028), and Contributor to Google DeepMind,
+      Kornia, and Open Climate Fix. Expert in building low-latency AI applications
+      (<100ms) with a focus on Computer Vision, Differentiable Programming, and Deep
+      Learning. Recognized as a Regional Finalist in the Delhi Startup Yuva Festival
+      for RailFlow AI and winner of the DSEU Rajokri Campus Hackathon. Proven track
+      record of optimizing data pipelines and reducing report generation times by 95%
+      while deploying scalable, high-impact ML solutions."
+    projects:
+      AIVOX (AI Interview Coach): default
+      Pneumonia Detection: default
+    open_source_enabled: true
+    open_source:
+    - "[Feature]: Implement Rectangular and Truncated Gaussian Kernels for Mutual
+      Information"
+    - Clarify difference between kl_divergence and convex_kl_divergence
+    skills:
+    - CSS
+    - deepface
+    - Differentiable Programming
+    - Django
+    - Docker
+    - Excel
+    - FastAPI
+    - Flask
+    - Git
+    - HTML
+    - JavaScript
+    - Keras
+    - Kornia
+    - LangChain
+    - Langgraph
+    - Matplotlib
+    - MySQL
+    - NLTK
+    - Node.js
+    - NumPy
+    - OpenCV
+    - Pandas
+    - pixi
+    - Power BI
+    - PyTorch
+    - Python
+    - RAG Pipelines
+    - SQL
+    - Scikit-learn
+    - Seaborn
+    - spaCy
+    - Streamlit
+    - TensorFlow
+    - Typescript
+    - n8n
+    - tailwindcss
+    - OOPs
+    - System Design
+    - Agile
+    - DevOps
+    certifications:
+    - Data Science
+    - Big Data Foundations - Level 1
+    - GenAI Job Simulation
+    - Software Engineering Job Simulation
+    - AI and Data Scientist
+  AiDev:
+    summary_type: preset
+    summary_key: ai_dev
+    projects:
+      Automated SQL Query & Reporting System: default
+      Pneumonia Detection: default
+    open_source_enabled: true
+    open_source:
+    - Added explicit check to raise ValueError on CPU devices
+    - "feat: add rectangular and gaussian kernels for mutual information loss"
+    skills:
+    - Python
+    - SQL
+    - JavaScript
+    - Java
+    - HTML
+    - tailwindcss
+    - NumPy
+    - Pandas
+    - Scikit-learn
+    - Matplotlib
+    - pyplot
+    - Streamlit
+    - FastAPI
+    - Node.js
+    - Django
+    - React
+    - LangChain
+    - RAG Pipelines
+    - Langgraph
+    - NLTK
+    - OpenCV
+    - PyTorch
+    - TensorFlow
+    - Docker
+    - Git
+    - n8n
+    - OOPs
+    - Agile
+    certifications:
+    - Data Science
+    - GenAI Job Simulation
+    - Big Data Foundations - Level 1
+    - Software Engineering Job Simulation
+  ai_engineer:
+    summary_type: custom
+    summary_key: null
+    custom_summary_text: "B.Sc. Data Analytics graduate (2026), currently pursuing MCA
+      in Software Engineering at USICT (2026-2028), and Contributor to Google DeepMind,
+      Kornia, and Open Climate Fix. Expert in building low-latency AI applications
+      (<100ms) and LLM Agents with a focus on Computer Vision, Differentiable Programming,
+      and Deep Learning. Recognized as a Regional Finalist in the Delhi Startup Yuva
+      Festival for RailFlow AI and winner of the DSEU Rajokri Campus Hackathon. Proven
+      track record of engineering scalable RAG architectures and reducing latency by
+      95% while deploying production-ready ML solutions."
+    projects:
+      AIVOX (AI Interview Coach): default
+      Healthcare Chatbot: default
+    open_source_enabled: true
+    open_source:
+    - Added explicit check to raise ValueError on CPU devices
+    - "feat: add rectangular and gaussian kernels for mutual information loss"
+    - Clarify difference between kl_divergence and convex_kl_divergence
+    skills:
+    - Python
+    - SQL
+    - JavaScript
+    - Java
+    - Typescript
+    - FastAPI
+    - Node.js
+    - React
+    - REST APIs
+    - NumPy
+    - Pandas
+    - PyTorch
+    - TensorFlow
+    - Keras
+    - Kornia
+    - OpenCV
+    - deepface
+    - LangChain
+    - Langgraph
+    - RAG Pipelines
+    - Scikit-learn
+    - Differentiable Programming
+    - Git
+    - Docker
+    - Azure
+    - Azure AI Foundry
+    - LLD in Java
+    - System Design
+    - OOPs
+    - Agile
+    - DevOps
+    - Cloud
+    certifications:
+    - Data Science
+    - GenAI Job Simulation
+    - Big Data Foundations - Level 1
+    - Software Engineering Job Simulation
+    - AI and Data Scientist
+  gs_operations:
+    summary_type: custom
+    summary_key: null
+    custom_summary_text: "B.Sc. Data Analytics graduate (2026), currently pursuing MCA
+      in Software Engineering at USICT (2026-2028), with a strong foundation in optimizing
+      complex workflows, engineering robust data pipelines, and ensuring system efficiency.
+      Proven ability to reduce process latency (e.g., accelerating report generation
+      by 95% and reducing reporting latency to under 2.1 seconds) and automate manual
+      analysis with high accuracy. Seeking Operations Analyst roles to leverage analytical
+      skills, technical proficiency, and a risk-mitigation mindset to ensure seamless
+      transaction processing, accurate reporting, and continuous process reengineering."
+    projects:
+      Automated SQL Query & Reporting System: gs_operations
+      Issuedesk Bot: gs_operations
+    open_source_enabled: false
+    open_source: []
+    skills:
+    - Python
+    - SQL
+    - Excel
+    - Pandas
+    - NumPy
+    - MySQL
+    - Power BI
+    - Tableau
+    - Git
+    - Streamlit
+    - Matplotlib
+    - Agile
+    - Scrum
+    certifications:
+    - Data Science
+    - Big Data Foundations - Level 1
+    - GenAI Job Simulation
+    - Software Engineering Job Simulation

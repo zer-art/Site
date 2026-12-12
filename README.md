@@ -1,16 +1,41 @@
-# React + Vite
+# portfolio-neo & AutoCV
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Unified repository for **Pawan Parida's developer portfolio** (`src/`) and **automated 1-page PDF resume/cover-letter builder** (`data/`, `templates/`, `cv/`).
 
-Currently, two official plugins are available:
+## Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```text
+portfolio-neo/
+├── data/               # Master profile.yaml, resumes.yaml, cover letters, applied.yaml
+├── templates/          # Resume & cover letter CSS stylesheets
+├── cv/                 # Direct YAML -> HTML/CSS -> WeasyPrint generator & GitHub sync
+├── public/resumes/     # Generated 1-page PDF resumes served by the portfolio
+├── output/             # Private cover letter PDFs (gitignored)
+├── src/                # React + Vite portfolio consuming src/data.json
+└── pixi.toml           # Unified Python + Node.js environment and tasks
+```
 
-## React Compiler
+## Common Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# List resume & cover letter configs
+pixi run list
 
-## Expanding the ESLint configuration
+# Generate all 1-page resume PDFs -> public/resumes/
+pixi run generate-all
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Generate a single resume (with strict 1-page check)
+pixi run cv PythonDev
+
+# Generate a cover letter -> output/cover_letters/
+pixi run cl test_cl
+
+# Sync data/profile.yaml + data/resumes.yaml -> src/data.json
+pixi run sync-data
+
+# Run portfolio dev server
+pixi run dev
+
+# Full build: generate resumes + sync JSON + Vite production build
+pixi run build
+```
