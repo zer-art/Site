@@ -11,8 +11,8 @@ import yaml
 from github import Auth, Github
 from github.GithubException import UnknownObjectException
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-PROFILE_PATH = BASE_DIR / "data" / "profile.yaml"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+PROFILE_PATH = REPO_ROOT / "data" / "profile.yaml"
 DEFAULT_GITHUB_USER = "zer-art"
 EXCLUDED_REPOS = {"zer-art", "automl", "auto-cv", "autocv", "cv-notes"}
 

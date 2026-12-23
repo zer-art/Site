@@ -9,11 +9,12 @@ from pathlib import Path
 import yaml
 from weasyprint import CSS, HTML
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
-TEMPLATES_DIR = BASE_DIR / "templates"
-PUBLIC_DIR = BASE_DIR / "public"
-OUTPUT_DIR = BASE_DIR / "output"
+TOOL_DIR = Path(__file__).resolve().parent
+REPO_ROOT = TOOL_DIR.parent
+DATA_DIR = REPO_ROOT / "data"
+TEMPLATES_DIR = TOOL_DIR / "templates"
+OUTPUT_DIR = TOOL_DIR / "output"
+PUBLIC_RESUME_PATH = REPO_ROOT / "website" / "public" / "resume.pdf"
 
 METRIC_PATTERNS = [
     r"(\d+(?:\.\d+)?%)",
@@ -413,6 +414,109 @@ def render_pdf(
     )
 
 
+def render_resume_by_name(
+    name: str,
+    profile: dict | None = None,
+    resumes_cfg: dict | None = None,
+    css_path: Path | None = None,
+    output_path: Path | None = None,
+    strict: bool = False,
+) -> dict:
+    """Render a named resume config to PDF and return structured result info."""
+    if profile is None:
+        profile = load_yaml(DATA_DIR / "profile.yaml")
+    if resumes_cfg is None:
+        resumes_cfg = load_yaml(DATA_DIR / "resumes.yaml").get("resumes", {})
+    if css_path is None:
+        css_path = TEMPLATES_DIR / "resume.css"
+    if not css_path.exists():
+        raise FileNotFoundError(f"CSS file not found at {css_path}")
+
+    if name == "default":
+        config = None
+    else:
+        if name not in resumes_cfg:
+            available = ", ".join(resumes_cfg.keys()) or "(none)"
+            raise KeyError(
+                f"Resume config '{name}' not found in data/resumes.yaml. Available: {available}"
+            )
+        config = resumes_cfg[name]
+
+    if output_path is None:
+        output_path = OUTPUT_DIR / "resumes" / f"{name}_resume.pdf"
+
+    html_str = build_resume_html(profile, config)
+    pages, fit_label = render_pdf(
+        html_str,
+        css_path.read_text(encoding="utf-8"),
+        output_path,
+        max_pages=1,
+        strict=strict,
+    )
+    return {
+        "name": name,
+        "output_path": str(output_path.relative_to(REPO_ROOT)),
+        "pages": pages,
+        "fit_step": fit_label,
+    }
+
+
+def publish_public_resume(
+    name: str | None = None,
+    strict: bool = False,
+) -> dict:
+    """Render the single public resume PDF into website/public/resume.pdf."""
+    portfolio_cfg = load_yaml(DATA_DIR / "portfolio.yaml")
+    target_name = name or portfolio_cfg.get("public_resume") or "default"
+    return render_resume_by_name(
+        name=target_name,
+        output_path=PUBLIC_RESUME_PATH,
+        strict=strict,
+    )
+
+
+def render_cover_letter_by_name(
+    cl_name: str,
+    profile: dict | None = None,
+    css_path: Path | None = None,
+    output_path: Path | None = None,
+    strict: bool = False,
+) -> dict:
+    """Render a named cover letter config to PDF and return structured result info."""
+    if profile is None:
+        profile = load_yaml(DATA_DIR / "profile.yaml")
+    if css_path is None:
+        css_path = TEMPLATES_DIR / "cover_letter.css"
+    if not css_path.exists():
+        raise FileNotFoundError(f"CSS file not found at {css_path}")
+
+    templates_data = load_yaml(DATA_DIR / "cover_letters_templates.yaml")
+    cl_configs = load_yaml(DATA_DIR / "cover_letters.yaml").get("cover_letters", {})
+    if cl_name not in cl_configs:
+        available = ", ".join(cl_configs.keys()) or "(none)"
+        raise KeyError(
+            f"Cover letter config '{cl_name}' not found in data/cover_letters.yaml. Available: {available}"
+        )
+
+    if output_path is None:
+        output_path = OUTPUT_DIR / "cover_letters" / f"{cl_name}_cl.pdf"
+
+    html_str = build_cover_letter_html(profile, templates_data, cl_configs[cl_name])
+    pages, fit_label = render_pdf(
+        html_str,
+        css_path.read_text(encoding="utf-8"),
+        output_path,
+        max_pages=1 if strict else None,
+        strict=strict,
+    )
+    return {
+        "name": cl_name,
+        "output_path": str(output_path.relative_to(REPO_ROOT)),
+        "pages": pages,
+        "fit_step": fit_label,
+    }
+
+
 def generate_resumes(
     profile: dict,
     resumes_cfg: dict,
@@ -421,44 +525,25 @@ def generate_resumes(
     output_override: str | None,
     strict: bool,
 ) -> int:
-    """Generate one or more resume PDFs; returns count of failures."""
-    if not css_path.exists():
-        print(f"Error: CSS file not found at {css_path}", file=sys.stderr)
-        return 1
-    base_css = css_path.read_text(encoding="utf-8")
-
+    """Generate one or more resume PDFs into resume-tool/output/resumes/; returns failure count."""
     failures = 0
     for name in names:
-        if name == "default":
-            config = None
-        else:
-            if name not in resumes_cfg:
-                print(
-                    f"Error: Resume config '{name}' not found in data/resumes.yaml. "
-                    f"Available: {', '.join(resumes_cfg.keys())}",
-                    file=sys.stderr,
-                )
-                failures += 1
-                continue
-            config = resumes_cfg[name]
-
-        filename = (
-            output_override
-            if (output_override and len(names) == 1)
-            else f"{name}_resume.pdf"
-        )
-        if not filename.endswith(".pdf"):
-            filename += ".pdf"
-        output_path = PUBLIC_DIR / "resumes" / filename
-
-        html_str = build_resume_html(profile, config)
+        custom_path = None
+        if output_override and len(names) == 1:
+            filename = output_override if output_override.endswith(".pdf") else f"{output_override}.pdf"
+            custom_path = Path(filename) if Path(filename).is_absolute() else OUTPUT_DIR / "resumes" / filename
         try:
-            pages, fit_label = render_pdf(
-                html_str, base_css, output_path, max_pages=1, strict=strict
+            result = render_resume_by_name(
+                name=name,
+                profile=profile,
+                resumes_cfg=resumes_cfg,
+                css_path=css_path,
+                output_path=custom_path,
+                strict=strict,
             )
-            fit_note = "" if fit_label == "default" else f" [{fit_label}]"
-            print(f"OK   {output_path.relative_to(BASE_DIR)} ({pages} page{fit_note})")
-        except RuntimeError as exc:
+            fit_note = "" if result["fit_step"] == "default" else f" [{result['fit_step']}]"
+            print(f"OK   {result['output_path']} ({result['pages']} page{fit_note})")
+        except (FileNotFoundError, KeyError, RuntimeError) as exc:
             print(f"FAIL {name}: {exc}", file=sys.stderr)
             failures += 1
     return failures
@@ -472,38 +557,22 @@ def generate_cover_letter(
     strict: bool,
 ) -> int:
     """Generate a single cover letter PDF; returns 0 on success, 1 on failure."""
-    if not css_path.exists():
-        print(f"Error: CSS file not found at {css_path}", file=sys.stderr)
-        return 1
-
-    templates_data = load_yaml(DATA_DIR / "cover_letters_templates.yaml")
-    cl_configs = load_yaml(DATA_DIR / "cover_letters.yaml").get("cover_letters", {})
-    if cl_name not in cl_configs:
-        print(
-            f"Error: Cover letter config '{cl_name}' not found in data/cover_letters.yaml. "
-            f"Available: {', '.join(cl_configs.keys())}",
-            file=sys.stderr,
-        )
-        return 1
-
-    filename = output_override or f"{cl_name}_cl.pdf"
-    if not filename.endswith(".pdf"):
-        filename += ".pdf"
-    output_path = OUTPUT_DIR / "cover_letters" / filename
-
-    html_str = build_cover_letter_html(profile, templates_data, cl_configs[cl_name])
+    custom_path = None
+    if output_override:
+        filename = output_override if output_override.endswith(".pdf") else f"{output_override}.pdf"
+        custom_path = Path(filename) if Path(filename).is_absolute() else OUTPUT_DIR / "cover_letters" / filename
     try:
-        pages, _ = render_pdf(
-            html_str,
-            css_path.read_text(encoding="utf-8"),
-            output_path,
-            max_pages=1 if strict else None,
+        result = render_cover_letter_by_name(
+            cl_name=cl_name,
+            profile=profile,
+            css_path=css_path,
+            output_path=custom_path,
             strict=strict,
         )
-        warn = " [WARNING: >1 page]" if pages > 1 else ""
-        print(f"OK   {output_path.relative_to(BASE_DIR)} ({pages} page(s)){warn}")
+        warn = " [WARNING: >1 page]" if result["pages"] > 1 else ""
+        print(f"OK   {result['output_path']} ({result['pages']} page(s)){warn}")
         return 0
-    except RuntimeError as exc:
+    except (FileNotFoundError, KeyError, RuntimeError) as exc:
         print(f"FAIL {cl_name}: {exc}", file=sys.stderr)
         return 1
 
@@ -521,6 +590,11 @@ def main() -> int:
     )
     parser.add_argument(
         "--list", action="store_true", help="List available resume and cover letter configs"
+    )
+    parser.add_argument(
+        "--publish-public",
+        action="store_true",
+        help="Build the single public resume (from data/portfolio.yaml) to website/public/resume.pdf",
     )
     parser.add_argument("--output", help="Custom output PDF filename (single build)")
     parser.add_argument("--css", help="Custom CSS file path")
@@ -540,10 +614,22 @@ def main() -> int:
     resumes_cfg = load_yaml(DATA_DIR / "resumes.yaml").get("resumes", {})
 
     if args.list:
+        portfolio_cfg = load_yaml(DATA_DIR / "portfolio.yaml")
+        print("Public resume:", portfolio_cfg.get("public_resume") or "(none)")
         print("Resumes:", ", ".join(resumes_cfg.keys()) or "(none)")
         cl_cfg = load_yaml(DATA_DIR / "cover_letters.yaml").get("cover_letters", {})
         print("Cover letters:", ", ".join(cl_cfg.keys()) or "(none)")
         return 0
+
+    if args.publish_public:
+        try:
+            result = publish_public_resume(name=args.resume, strict=args.strict)
+            fit_note = "" if result["fit_step"] == "default" else f" [{result['fit_step']}]"
+            print(f"OK   {result['output_path']} ({result['pages']} page{fit_note}) [from {result['name']}]")
+            return 0
+        except (FileNotFoundError, KeyError, RuntimeError) as exc:
+            print(f"FAIL public resume: {exc}", file=sys.stderr)
+            return 1
 
     if args.cl:
         css_path = Path(args.css) if args.css else TEMPLATES_DIR / "cover_letter.css"

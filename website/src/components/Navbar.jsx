@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { id: 'education', label: 'Education & Skills' },
 ];
 
-const Navbar = ({ activePage, onNavigate, resumeFilename, profileName }) => {
+const Navbar = ({ activePage, onNavigate, resumeHref, profileName }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleSelect = (pageId) => {
@@ -18,7 +18,6 @@ const Navbar = ({ activePage, onNavigate, resumeFilename, profileName }) => {
   };
 
   const firstName = (profileName || 'Pawan').split(' ')[0];
-  const resumeHref = `./resumes/${resumeFilename}`;
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-md">

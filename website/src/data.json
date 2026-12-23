@@ -1,0 +1,424 @@
+{
+  "profile": {
+    "name": "Pawan Parida",
+    "email": "13zero7two005@gmail.com",
+    "location": "New Delhi, Delhi, India",
+    "linkedin": "linkedin.com/in/pawan-parida-60134b276",
+    "github": "github.com/zer-art",
+    "leetcode": "leetcode.com/u/u3uaVEi1eF/",
+    "website": "zer-art.github.io/portfolio-neo/",
+    "summary": "B.Sc. Data Analytics graduate (2026), currently pursuing MCA in Software Engineering at USICT (2026-2028), and core open-source contributor to Google DeepMind (Optax, MuJoCo) and Kornia. Expert in building high-performance, low-latency AI applications (<100ms) with a strong focus on Computer Vision, Differentiable Programming, and Large Language Models (LLMs). Proven track record of optimizing data pipelines, engineering scalable RAG architectures, and deploying end-to-end Machine Learning solutions using Python, SQL, and FastAPI. Adept at translating complex raw datasets into actionable strategic insights. Seeking AI Engineering or Data Analytics roles to drive innovation and data-informed decision-making in high-impact environments.\n",
+    "education": [
+      {
+        "institution": "University School of Information, Communication & Technology (USICT)",
+        "location": "Delhi, India",
+        "degree": "MCA",
+        "field": "Computer Software Engineering",
+        "duration": "Aug 2026 - Sep 2028",
+        "description": "Enrolled in the two-year Master of Computer Applications program in Software Engineering, applying computing fundamentals to conceptualize advanced computing models and solve complex problems. Developing hands-on expertise with modern tools to design, implement, and evaluate systems for industry needs, with a focus on AI/ML, data analytics, software project management, and software architecture.",
+        "coursework": [
+          "Database Management System",
+          "Computer Organization and Architecture",
+          "Software Engineering",
+          "Data Structure and Algorithm",
+          "Object Oriented Programming",
+          "Data Communication and Networking",
+          "Operating Systems",
+          "AI and Machine Learning",
+          "Data Analytics"
+        ]
+      },
+      {
+        "institution": "DSEU Rajokri Campus",
+        "location": "Delhi, India",
+        "degree": "B.Sc Data Analytics",
+        "field": "Information Technology",
+        "duration": "Jun 2023 - 2026",
+        "cgpa": "8.8",
+        "cuet": "84%",
+        "cuet_percentile": "84% (Best 2 Subjects + 1 Language)",
+        "coursework": [
+          "Data Analysis",
+          "Advance Excel",
+          "Data Structure and Algorithm",
+          "Discrete Mathematics",
+          "Statistical Modeling",
+          "Machine Learning",
+          "Database Management (SQL)",
+          "Data Visualization using Python",
+          "Power BI"
+        ],
+        "achievements": [
+          "DSEU RIT Campus Hackathon 2025 1st place winner [Link](https://www.linkedin.com/posts/pawan-parida-60134b276_hackathon-winner-dseu-activity-7409801315503017984-Xgg0)",
+          "Selected in Delhi Startup Yuva Festival 2025 - 2026 [Link](https://www.linkedin.com/posts/pawan-parida-60134b276_railflowai-visioncraft-dseu-activity-7408714159888195584-YHzT)",
+          "DSEU RIT Campus Badminton 2025 2nd place winner"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "organization": "Edunet Foundation",
+        "location": "New Delhi, India",
+        "position": "Project Intern",
+        "link": "https://www.linkedin.com/in/pawan-parida-60134b276/overlay/1748663591740/single-media-viewer/",
+        "duration": "APR 2025 - MAY 2025",
+        "achievements": [
+          "Processed and analyzed **2,000+ agricultural soil samples** using **Pandas** and **Jupyter Notebook**, implementing a **Decision Tree algorithm** via **scikit-learn** to optimize fertilizer ratios and reduce chemical waste by **~15%**.",
+          "Deployed a **Streamlit dashboard** ([Demo](https://www.linkedin.com/posts/pawan-parida-60134b276_machinelearning-datascience-agriculturetech-activity-7330211883410432000-NwYd)) to visualize crop viability, cutting interpretation time by **40%**."
+        ]
+      },
+      {
+        "organization": "UptoSkills",
+        "location": "Delhi, India (Remote)",
+        "position": "AI/ML Intern",
+        "duration": "Feb 2026 - Jun 2026",
+        "achievements": [
+          "Built secure **REST APIs** and backend logic using **Fernet-encrypted payload storage** and JSON packaging for live meetings.",
+          "Developed a Gemini-powered **CaptionGen** app with robust output parsing and **Pydantic validation**.",
+          "Built a **Document Generator**, **Sentiment Analysis pipeline**, and a **CustomCanva_AI** AI recap review system."
+        ]
+      }
+    ],
+    "skills": {
+      "Programming_Languages": [
+        "Python",
+        "SQL",
+        "C",
+        "C++",
+        "JavaScript",
+        "Java",
+        "HTML",
+        "CSS",
+        "Typescript",
+        "tailwindcss"
+      ],
+      "Web_Frameworks_and_APIs": [
+        "FastAPI",
+        "Node.js",
+        "Express.js",
+        "Flask",
+        "Django",
+        "React",
+        "React Native",
+        "Bootstrap",
+        "REST APIs"
+      ],
+      "Data_Science_and_Machine_Learning": [
+        "Pandas",
+        "NumPy",
+        "TensorFlow",
+        "Keras",
+        "PyTorch",
+        "spaCy",
+        "Scikit-learn",
+        "Differentiable Programming",
+        "AI",
+        "ML",
+        "NLP"
+      ],
+      "Computer_Vision,_NLP_and_LLMs": [
+        "OpenCV",
+        "Kornia",
+        "deepface",
+        "RAG Pipelines",
+        "LangChain",
+        "Langgraph",
+        "NLTK"
+      ],
+      "DevTools": [
+        "Docker",
+        "Kubernetes",
+        "Redis",
+        "Git",
+        "MySQL",
+        "pixi",
+        "n8n",
+        "Azure",
+        "Azure AI Foundry"
+      ],
+      "Software_Engineering_and_Infrastructure": [
+        "LLD in Java",
+        "System Design",
+        "OOPs",
+        "Agile",
+        "Scrum",
+        "DevOps",
+        "Networking",
+        "Cloud"
+      ],
+      "Data_Visualization_and_Analytics": [
+        "Tableau",
+        "Power BI",
+        "Google Analytics",
+        "Excel",
+        "Matplotlib",
+        "Seaborn",
+        "Streamlit",
+        "pyplot"
+      ]
+    },
+    "projects": [
+      {
+        "name": "AIVOX (AI Interview Coach)",
+        "mermaid": "graph TD\n    Client[User Browser / React Frontend] <-->|Video & Audio Streams| API[FastAPI Backend]\n    API -->|Process Frames| MediaPipe[MediaPipe Worker]\n    MediaPipe -.->|Visual Cues & Posture| API\n    API -->|Audio Chunks| Groq[Groq / Whisper API]\n    Groq -.->|Fast Transcription| API\n    API -->|Text & Context| Gemini[Google Gemini API]\n    Gemini -.->|Interview Evaluation| API\n    API -->|Save Reports & Metrics| DB[(Firestore Database)]\n    DB -.->|Fetch Dashboard Data| Client\n    classDef backend fill:#2c3e50,stroke:#34495e,stroke-width:2px,color:#fff;\n    classDef frontend fill:#2980b9,stroke:#2980b9,stroke-width:2px,color:#fff;\n    classDef ai fill:#8e44ad,stroke:#8e44ad,stroke-width:2px,color:#fff;\n    classDef db fill:#e67e22,stroke:#d35400,stroke-width:2px,color:#fff;\n    class API backend; class Client frontend; class MediaPipe,Groq,Gemini ai; class DB db;\n",
+        "github": "https://github.com/zer-art/Academics/tree/main/Major-project",
+        "url": "https://academics-liart.vercel.app",
+        "date": "September 2025",
+        "association": "DSEU Delhi Skill Entrepreneurship University",
+        "description": "Real-time interview coaching platform integrating AI technologies for comprehensive interview preparation.",
+        "achievements": [
+          "Built **Groq/Whisper** pipeline with **<100ms** latency, integrating **MediaPipe** at **32 FPS** for visual cues.",
+          "Optimized **FastAPI** backend for high concurrency, reducing report generation times by **95%**."
+        ],
+        "tags": [
+          "FastAPI",
+          "LangChain",
+          "Google Gemini API",
+          "MediaPipe",
+          "OpenCV",
+          "PyTorch",
+          "Groq"
+        ]
+      },
+      {
+        "name": "News Research & Synthesis Agent",
+        "mermaid": "graph TD\n    UI[Streamlit User Interface] -->|User Research Query| Agent[LangChain Agent]\n    Agent -->|Search Web| Scraper[Web/News Fetcher]\n    Scraper -.->|Raw Documents| Agent\n    Agent -->|Chunking| Embeddings[HuggingFace Embeddings]\n    Embeddings -->|Store Vectors| VectorDB[(ChromaDB)]\n    Agent <-->|Retrieve Context| VectorDB\n    Agent -->|Prompt + Context| LLM[Gemini / OpenAI API]\n    LLM -.->|Synthesized Insights| Agent\n    Agent -->|Final Report| UI\n    classDef agent fill:#16a085,stroke:#16a085,color:#fff;\n    classDef llm fill:#8e44ad,stroke:#8e44ad,color:#fff;\n    classDef db fill:#f39c12,stroke:#f39c12,color:#fff;\n    class Agent agent; class Embeddings,LLM llm; class VectorDB db;\n",
+        "github": "https://github.com/zer-art/LLM-Projects/tree/main/News-Research-Analysis",
+        "description": "Autonomous Generative AI research agent using LangChain and optimized RAG pipelines for synthesizing insights from concurrent sources.",
+        "achievements": [
+          "Engineered scalable **RAG pipeline** synthesizing 50+ sources with 88.3% accuracy (NDCG@5) using LLMs.",
+          "Optimized custom prompts and async workflows, reducing research time from hours to <2.1 seconds."
+        ],
+        "tags": [
+          "LangChain",
+          "RAG Pipelines",
+          "Gemini/OpenAI API",
+          "Python",
+          "ChromaDB",
+          "HuggingFace",
+          "Prompt Engineering",
+          "Streamlit",
+          "Git"
+        ]
+      },
+      {
+        "name": "Automated SQL Query & Reporting System",
+        "mermaid": "graph TD\n    UI[Streamlit Dashboard] -->|Natural Language Query| Agent[LangChain SQL Agent]\n    Agent <-->|Search Schema| VectorDB[(ChromaDB)]\n    Agent -->|Context + Query| LLM[Gemini LLM]\n    LLM -.->|Generated SQL| Agent\n    Agent -->|Execute| SQLDB[(MySQL Database)]\n    SQLDB -.->|Raw Data Results| Agent\n    Agent -->|Format| Pandas[Pandas Processing]\n    Pandas -->|Visualizations| UI\n    classDef core fill:#2980b9,color:#fff;\n    classDef db fill:#c0392b,color:#fff;\n    class UI,Pandas core; class VectorDB,SQLDB db;\n",
+        "github": "https://github.com/zer-art/LLM-Projects/tree/main/Mysql-database-chatbot",
+        "description": "Generative AI Natural Language to SQL engine and data reporting interface for instant data access.",
+        "achievements": [
+          "Engineered Text-to-SQL engine with **Gemini LLM**, achieving 91.2% accuracy across complex schemas.",
+          "Used **Streamlit** & **Pandas** to visualize reporting, reducing generation from 10 minutes to <1 second across 500+ queries."
+        ],
+        "tags": [
+          "streamlit",
+          "langchain-huggingface",
+          "PyMySQL",
+          "SQLAlchemy",
+          "sentence-transformers",
+          "chromadb"
+        ]
+      },
+      {
+        "name": "Railflow",
+        "description": "Intelligent Decision Support System for Indian Railways train scheduling.",
+        "github": "https://github.com/zer-art/Railflow",
+        "achievements": [
+          "Optimized scheduling logic using **RL** and Operations Research, reducing scheduling computation times to **<50ms**.",
+          "Developed a simulated **Digital Twin environment** for Indian Railways to model train operations and delay patterns."
+        ],
+        "tags": [
+          "Reinforcement Learning",
+          "Operations Research",
+          "Simulation"
+        ]
+      },
+      {
+        "name": "Pneumonia Detection",
+        "mermaid": "graph LR\n    Client[Web/Mobile Client] -->|Upload X-Ray| API[FastAPI Server]\n    API -->|Raw Image| CV[OpenCV / NumPy]\n    CV -->|Resize & Normalize| Model((TensorFlow CNN))\n    Model -.->|91.3% Accuracy| API\n    API -->|Diagnostic Result| Client\n    classDef api fill:#2c3e50,color:#fff; classDef model fill:#27ae60,color:#fff;\n    class API api; class Model model;\n",
+        "github": "https://github.com/zer-art/Computer-Vision-Projects/tree/pneumonia-detection-import/pneumonia-detection",
+        "description": "CNN-based medical diagnostic system for pneumonia detection from chest X-rays.",
+        "achievements": [
+          "Trained and optimized a **CNN** on chest X-rays, achieving 91.3% validation accuracy and minimizing false negatives.",
+          "Deployed the final model via **FastAPI** for low-latency, real-time inference."
+        ],
+        "tags": [
+          "TensorFlow",
+          "CNN",
+          "FastAPI",
+          "Computer Vision",
+          "OpenCV",
+          "NumPy",
+          "Matplotlib",
+          "Data Augmentation",
+          "Git/GitHub"
+        ]
+      },
+      {
+        "name": "Healthcare Chatbot",
+        "date": "Jun 2025",
+        "github": "https://github.com/zer-art/ML_PROJECTS/tree/main/Helthcare-app",
+        "description": "Context-aware medical assistant using vector search and generative AI.",
+        "achievements": [
+          "Implemented RAG architecture with Pinecone vector database, achieving <100ms semantic search latency.",
+          "Integrated Gemini for context-aware medical Q&A with verified knowledge sources."
+        ],
+        "tags": [
+          "RAG",
+          "Vector Database",
+          "Healthcare"
+        ]
+      },
+      {
+        "name": "Resume Classification & Analytics System",
+        "description": "Machine Learning classification and EDA pipeline for preprocessing, cleaning, and categorizing unstructured text datasets.",
+        "achievements": [
+          "Preprocessed text datasets with **Pandas** & **NumPy**, achieving 98.45% accuracy across 25+ categories via **Scikit-learn**.",
+          "Performed EDA using **Matplotlib** to identify skill trends, saving 12+ hours/week of manual analysis."
+        ],
+        "tags": [
+          "NLP",
+          "Machine Learning",
+          "TF-IDF"
+        ]
+      },
+      {
+        "name": "Spam Detection using BERT",
+        "date": "April 2025",
+        "github": "https://github.com/zer-art/NLP_PROJECTS/tree/main/SPAM_DETECTION_USING_BERT",
+        "description": "Robust spam classifier using BERT transformers.",
+        "achievements": [
+          "Fine-tuned pre-trained **BERT transformers** for spam classification, achieving **97.7% Accuracy** on text datasets.",
+          "Achieved **0% False Positives** through threshold optimization, ensuring critical communications are never blocked."
+        ],
+        "tags": [
+          "NLP",
+          "BERT",
+          "Deep Learning"
+        ]
+      },
+      {
+        "name": "Crop and Fertilizer Predictive Analytics",
+        "date": "May 2025",
+        "github": "https://github.com/zer-art/ML_PROJECTS/tree/main/Crop%20and%20fertilizer%20Recomendation",
+        "description": "Predictive Machine Learning model and visualization system for optimal crop and fertilizer selection.",
+        "achievements": [
+          "Preprocessed 2,000+ soil samples using **Pandas** & **NumPy** to prepare features for training.",
+          "Developed **Scikit-learn** Decision Tree models (99.7% accuracy), reducing chemical waste by ~15%.",
+          "Conducted EDA and deployed interactive dashboards to visualize agricultural soil insights."
+        ],
+        "tags": [
+          "Machine Learning",
+          "Agriculture",
+          "Decision Trees"
+        ]
+      }
+    ],
+    "open_source": [
+      {
+        "project": "google-deepmind/mujoco_warp",
+        "title": "Added explicit check to raise ValueError on CPU devices",
+        "pr_number": "#1003",
+        "date": "January 2026",
+        "status": "Open",
+        "description": "Added CPU device validation check to prevent simulation crashes on non-GPU hardware.",
+        "url": "https://github.com/google-deepmind/mujoco_warp/pull/1003"
+      },
+      {
+        "project": "google-deepmind/mujoco_warp",
+        "title": "Add Implicit Integrator and RNE Derivative Support",
+        "pr_number": "#912",
+        "date": "December 2025",
+        "status": "Open",
+        "description": "Implemented Implicit Velocity Integrator and RNE derivative support for differentiable physics.",
+        "closes": "#891"
+      },
+      {
+        "project": "google-deepmind/optax",
+        "title": "Clarify difference between kl_divergence and convex_kl_divergence",
+        "pr_number": "#1514",
+        "date": "November 2025",
+        "status": "Closed",
+        "description": "Documented the mathematical differences between kl_divergence and convex_kl_divergence.",
+        "url": "https://github.com/google-deepmind/optax/pull/1514"
+      },
+      {
+        "project": "kornia/kornia",
+        "title": "feat: add rectangular and gaussian kernels for mutual information loss",
+        "pr_number": "#3478",
+        "date": "January 2026",
+        "status": "Closed",
+        "description": "Implemented rectangular and truncated Gaussian kernel functions in PyTorch for mutual information loss.",
+        "url": "https://github.com/kornia/kornia/pull/3478"
+      },
+      {
+        "project": "kornia/kornia",
+        "title": "Differentiable Mutual Information Loss & Batch Consistency Validation",
+        "pr_number": "#3374",
+        "date": "December 2025",
+        "status": "Completed",
+        "description": "Co-authored differentiable Mutual Information loss and resolved PyTorch tensor broadcasting issues."
+      },
+      {
+        "project": "openclimatefix/graph_weather",
+        "title": "feat: Add Stochastic Decomposition Layer and Fix Dependencies",
+        "pr_number": "#188",
+        "date": "January 2026",
+        "status": "Closed",
+        "description": "Implemented the Stochastic Decomposition Layer as a standalone module for weather models.",
+        "url": "https://github.com/openclimatefix/graph_weather/pull/188"
+      },
+      {
+        "project": "openclimatefix/open-data-pvnet",
+        "title": "refactor: Rename configs to uk_gfs_configs and remove non-GFS yamls",
+        "pr_number": "#116",
+        "date": "January 2026",
+        "status": "Open",
+        "description": "Refactored repository configuration structure and removed non-GFS configuration files.",
+        "url": "https://github.com/openclimatefix/open-data-pvnet/pull/116"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Data Science",
+        "issuer": "Testdome",
+        "date": "October 2025",
+        "credential_url": "https://www.testdome.com/certificates/101ae98a2f6b41a3803c3fd207913a3c"
+      },
+      {
+        "name": "Big Data Foundations - Level 1",
+        "issuer": "IBM",
+        "date": "August 2025",
+        "credential_url": "https://www.credly.com/badges/eef48180-b39a-43ec-a5c2-118d2692b78b/linked_in_profile"
+      },
+      {
+        "name": "GenAI Job Simulation",
+        "issuer": "BCG",
+        "date": "August 2025",
+        "credential_url": "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/SKZxezskWgmFjRvj9/gabev3vXhuACr48eb_SKZxezskWgmFjRvj9_qG2PYdg7f9LZyT2Lo_1756273019492_completion_certificate.pdf"
+      },
+      {
+        "name": "Software Engineering Job Simulation",
+        "issuer": "Quantium",
+        "date": "September 2025",
+        "credential_url": "https://www.theforage.com/completion-certificates/32A6DqtsbF7LbKdcq/jhiG2W9K8KLZK8nXP_32A6DqtsbF7LbKdcq_qG2PYdg7f9LZyT2Lo_1758948211888_completion_certificate.pdf"
+      },
+      {
+        "name": "AI and Data Scientist",
+        "issuer": "OneRoadmap",
+        "date": "August 2025",
+        "credential_url": "https://oneroadmap.io/skills/ai-ds/certificate/CERT-5C43F4CB"
+      }
+    ]
+  },
+  "portfolio": {
+    "publicResume": "resume.pdf",
+    "featuredProjects": [
+      "AIVOX (AI Interview Coach)",
+      "News Research & Synthesis Agent",
+      "Railflow",
+      "Pneumonia Detection"
+    ],
+    "featuredOpenSourceCount": 4
+  }
+}

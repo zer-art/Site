@@ -8,7 +8,9 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+website/node_modules
 dist
+website/dist
 dist-ssr
 *.local
 
@@ -20,6 +22,7 @@ __pycache__/
 
 # Private / generated build outputs
 output/
+resume-tool/output/
 
 # Editor & OS files
 .vscode/*

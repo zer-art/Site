@@ -1,26 +1,29 @@
 [workspace]
 name = "portfolio-neo"
-version = "0.2.0"
-description = "Personal portfolio and automated 1-page resume/cover-letter builder"
+version = "0.3.0"
+description = "Separated resume-tool (with local AI tool calling) and portfolio website sharing data/"
 authors = ["Pawan Parida <135092407+zer-art@users.noreply.github.com>"]
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "linux-64"]
 
 [tasks]
-# Resume & Cover Letter CLI
-generate-all = "python cv/generate.py --all"
-list = "python cv/generate.py --list"
-cv = "python cv/generate.py --resume"
-cl = "python cv/generate.py --cl"
-sync-github = "python cv/github_integration.py"
-sync-data = "python cv/sync_to_portfolio.py"
+# Resume Tool (private outputs -> resume-tool/output/)
+generate-all = "python resume-tool/generate.py --all"
+list = "python resume-tool/generate.py --list"
+cv = "python resume-tool/generate.py --resume"
+cl = "python resume-tool/generate.py --cl"
+publish-resume = "python resume-tool/generate.py --publish-public"
+sync-github = "python resume-tool/github_integration.py"
+tools = "python resume-tool/tools.py --list"
+ai = "python resume-tool/agent.py"
 
-# Portfolio Web App
-install = "npm install"
-dev = "npm run dev"
-lint = "npm run lint"
-build = { cmd = "npm run build", depends-on = ["generate-all", "sync-data"] }
-deploy = { cmd = "npm run deploy", depends-on = ["build"] }
+# Website (reads data/profile.yaml + data/portfolio.yaml -> website/src/data.json)
+sync-data = "python website/scripts/sync_data.py"
+install = { cmd = "npm install", cwd = "website" }
+dev = { cmd = "npm run dev", cwd = "website" }
+lint = { cmd = "npm run lint", cwd = "website" }
+build = { cmd = "npm run build", cwd = "website", depends-on = ["sync-data", "publish-resume"] }
+deploy = { cmd = "npm run deploy", cwd = "website", depends-on = ["build"] }
 
 [dependencies]
 nodejs = ">=20.0.0"

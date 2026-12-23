@@ -1,0 +1,57 @@
+# Private website curation config (single source of truth stays in data/profile.yaml).
+# Edit this list anytime to control what appears on the public website.
+# Items NOT listed here stay available for tailored resumes in resume-tool/
+# but are excluded from website/src/data.json and the deployed site bundle.
+
+# Single resume config from data/resumes.yaml built to website/public/resume.pdf.
+public_resume: ai_engineer
+
+# Optional public summary override. Leave null/empty to use profile.yaml's summary.
+summary: null
+
+# Hide sensitive personal fields from the public website bundle.
+show_phone: false
+show_address: false
+
+# Ordered list of projects highlighted on the Overview page (subset of `projects` below).
+# Placeholder selection — update freely when renovating the UI.
+featured_projects:
+  - AIVOX (AI Interview Coach)
+  - News Research & Synthesis Agent
+  - Railflow
+  - Pneumonia Detection
+
+# Allowlist of projects shown on the Projects page (exact names from data/profile.yaml).
+# Unlisted projects (e.g., Portfolio, Issuedesk Bot, Handwritten Digit Classification)
+# remain in profile.yaml for resumes only.
+# Remove a line to hide it; set to `[]` to hide all; omit the key to show all.
+projects:
+  - AIVOX (AI Interview Coach)
+  - News Research & Synthesis Agent
+  - Automated SQL Query & Reporting System
+  - Railflow
+  - Pneumonia Detection
+  - Healthcare Chatbot
+  - Resume Classification & Analytics System
+  - Spam Detection using BERT
+  - Crop and Fertilizer Predictive Analytics
+
+# Allowlist of Open Source entries shown on the website.
+# Matches `"org/repo #number"`, exact title, or exact URL from data/profile.yaml.
+# Placeholder selection — edit freely when renovating the UI.
+open_source:
+  - "google-deepmind/mujoco_warp #1003"
+  - "google-deepmind/mujoco_warp #912"
+  - "google-deepmind/optax #1514"
+  - "kornia/kornia #3478"
+  - "kornia/kornia #3374"
+  - "openclimatefix/graph_weather #188"
+  - "openclimatefix/open-data-pvnet #116"
+
+# Optional allowlist of certification names from data/profile.yaml.
+# Comment out or omit to show all certifications.
+# certifications:
+#   - Data Science
+#   - Big Data Foundations - Level 1
+#   - GenAI Job Simulation
+#   - Software Engineering Job Simulation

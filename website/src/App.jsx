@@ -15,7 +15,7 @@ const PAGE_HEADINGS = {
   experience: { title: 'Experience', subtitle: 'Internships and engineering work.' },
   'open-source': {
     title: 'Open Source',
-    subtitle: 'Merged PRs and contributions across Google DeepMind, Kornia, and Open Climate Fix.',
+    subtitle: 'Selected PRs and contributions across Google DeepMind, Kornia, and Open Climate Fix.',
   },
   education: {
     title: 'Education, Skills & Certifications',
@@ -24,114 +24,56 @@ const PAGE_HEADINGS = {
 };
 
 function App() {
-  const { profile = {}, resumes = {} } = data;
-  const [activeRole, setActiveRole] = useState('master');
+  const { profile = {}, portfolio = {} } = data;
   const [activePage, setActivePage] = useState('overview');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const pageQuery = params.get('page');
-    const roleQuery = params.get('role');
-
     if (pageQuery && PAGES.includes(pageQuery)) {
       setActivePage(pageQuery);
     }
-    if (roleQuery) {
-      const normalized = roleQuery.toLowerCase().replace(/-/g, '_');
-      const matched = Object.keys(resumes).find(
-        (key) => key.toLowerCase().replace(/-/g, '_') === normalized
-      );
-      if (matched) setActiveRole(matched);
-    }
-  }, [resumes]);
-
-  const pushUrl = (role, page) => {
-    const params = new URLSearchParams();
-    if (role && role !== 'master') params.set('role', role.replace(/_/g, '-'));
-    if (page && page !== 'overview') params.set('page', page);
-    const qs = params.toString();
-    window.history.pushState({}, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
-  };
-
-  const handleRoleChange = (role) => {
-    setActiveRole(role);
-    pushUrl(role, activePage);
-  };
+  }, []);
 
   const handleNavigate = (page) => {
     setActivePage(page);
-    pushUrl(activeRole, page);
+    const params = new URLSearchParams();
+    if (page && page !== 'overview') params.set('page', page);
+    const qs = params.toString();
+    window.history.pushState({}, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const roleConfig = activeRole !== 'master' ? resumes[activeRole] : null;
+  const allProjects = useMemo(() => profile.projects || [], [profile.projects]);
+  const allOS = useMemo(() => profile.open_source || [], [profile.open_source]);
 
-  const visibleProjects = useMemo(() => {
-    const all = profile.projects || [];
-    if (!roleConfig) return all;
+  const featuredProjects = useMemo(() => {
+    const names = portfolio.featuredProjects;
+    if (!Array.isArray(names) || names.length === 0) return allProjects.slice(0, 4);
+    const byName = new Map(allProjects.map((p) => [p.name, p]));
+    return names.map((n) => byName.get(n)).filter(Boolean);
+  }, [allProjects, portfolio.featuredProjects]);
 
-    const projCfg = roleConfig.projects || [];
-    const allowed = Array.isArray(projCfg) ? projCfg : Object.keys(projCfg);
-    const overrides = Array.isArray(projCfg) ? {} : projCfg;
+  const featuredOS = useMemo(
+    () => allOS.slice(0, portfolio.featuredOpenSourceCount || 4),
+    [allOS, portfolio.featuredOpenSourceCount]
+  );
 
-    return all
-      .filter((p) => allowed.includes(p.name))
-      .map((p) => {
-        const version = overrides[p.name] || 'default';
-        if (version !== 'default' && p.versions?.[version]) {
-          return { ...p, ...p.versions[version] };
-        }
-        return p;
-      });
-  }, [profile.projects, roleConfig]);
-
-  const visibleOS = useMemo(() => {
-    const all = profile.open_source || [];
-    if (!roleConfig) return all;
-    if (roleConfig.open_source_enabled === false) return [];
-    const allowed = roleConfig.open_source || [];
-    return all.filter((item) => {
-      const repoPr = `${item.project || ''} ${item.pr_number || ''}`.trim();
-      return allowed.includes(item.title) || allowed.includes(item.url) || allowed.includes(repoPr);
-    });
-  }, [profile.open_source, roleConfig]);
-
-  const visibleSkills = useMemo(() => {
-    const all = profile.skills || {};
-    if (!roleConfig || !roleConfig.skills) return all;
-    const allowed = new Set(roleConfig.skills.map((s) => s.trim().toLowerCase()));
-    const filtered = {};
-    for (const [cat, items] of Object.entries(all)) {
-      const kept = items.filter((s) => allowed.has(s.trim().toLowerCase()));
-      if (kept.length > 0) filtered[cat] = kept;
-    }
-    return filtered;
-  }, [profile.skills, roleConfig]);
-
-  const resumeFilename =
-    activeRole !== 'master' && resumes[activeRole]
-      ? `${activeRole}_resume.pdf`
-      : 'PythonDev_resume.pdf';
+  const resumeHref = `./${portfolio.publicResume || 'resume.pdf'}`;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#09090b] text-zinc-200">
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
-        resumeFilename={resumeFilename}
+        resumeHref={resumeHref}
         profileName={profile.name}
       />
 
       <main className="flex-1">
         {activePage === 'overview' ? (
           <>
-            <Hero
-              profile={profile}
-              resumes={resumes}
-              activeRole={activeRole}
-              onRoleChange={handleRoleChange}
-              resumeFilename={resumeFilename}
-            />
+            <Hero profile={profile} resumeHref={resumeHref} />
 
             <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8 space-y-16">
               {/* Experience */}
@@ -152,7 +94,7 @@ function App() {
               )}
 
               {/* Featured Projects */}
-              {visibleProjects.length > 0 && (
+              {featuredProjects.length > 0 && (
                 <section aria-labelledby="section-projects" className="space-y-5">
                   <div className="flex items-end justify-between gap-4">
                     <div>
@@ -160,27 +102,26 @@ function App() {
                         Projects
                       </p>
                       <h2 id="section-projects" className="text-2xl font-semibold text-zinc-100">
-                        {activeRole === 'master' ? 'Selected Work' : 'Role-Tailored Projects'}
+                        Selected Work
                       </h2>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleNavigate('projects')}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-emerald-400 transition-colors"
-                    >
-                      <span>All {(profile.projects || []).length} projects</span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </button>
+                    {allProjects.length > featuredProjects.length && (
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate('projects')}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-emerald-400 transition-colors"
+                      >
+                        <span>All {allProjects.length} projects</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </button>
+                    )}
                   </div>
-                  <Projects
-                    projects={activeRole === 'master' ? visibleProjects.slice(0, 4) : visibleProjects}
-                    showFilter={false}
-                  />
+                  <Projects projects={featuredProjects} showFilter={false} />
                 </section>
               )}
 
               {/* Open Source */}
-              {visibleOS.length > 0 && (
+              {featuredOS.length > 0 && (
                 <section aria-labelledby="section-oss" className="space-y-5">
                   <div className="flex items-end justify-between gap-4">
                     <div>
@@ -191,19 +132,18 @@ function App() {
                         Selected Contributions
                       </h2>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleNavigate('open-source')}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-emerald-400 transition-colors"
-                    >
-                      <span>All {(profile.open_source || []).length} PRs</span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </button>
+                    {allOS.length > featuredOS.length && (
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate('open-source')}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-emerald-400 transition-colors"
+                      >
+                        <span>All {allOS.length} PRs</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </button>
+                    )}
                   </div>
-                  <OpenSource
-                    contributions={activeRole === 'master' ? visibleOS.slice(0, 4) : visibleOS}
-                    showFilter={false}
-                  />
+                  <OpenSource contributions={featuredOS} showFilter={false} />
                 </section>
               )}
 
@@ -248,13 +188,13 @@ function App() {
               </button>
             </div>
 
-            {activePage === 'projects' && <Projects projects={profile.projects || []} />}
+            {activePage === 'projects' && <Projects projects={allProjects} />}
             {activePage === 'experience' && <Experience experience={profile.experience || []} />}
-            {activePage === 'open-source' && <OpenSource contributions={profile.open_source || []} />}
+            {activePage === 'open-source' && <OpenSource contributions={allOS} />}
             {activePage === 'education' && (
               <EducationAndCerts
                 education={profile.education || []}
-                skills={visibleSkills}
+                skills={profile.skills || {}}
                 certifications={profile.certifications || []}
               />
             )}
@@ -264,9 +204,7 @@ function App() {
 
       <footer className="border-t border-white/[0.08] py-8">
         <div className="mx-auto max-w-5xl px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-500">
-          <span>
-            {profile.name} · Built from <code className="font-mono text-zinc-400">data/profile.yaml</code>
-          </span>
+          <span>{profile.name}</span>
           <div className="flex items-center gap-4">
             {profile.email && (
               <a href={`mailto:${profile.email}`} className="hover:text-zinc-300 transition-colors">

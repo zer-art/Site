@@ -47,20 +47,6 @@ export function normalizeUrl(url) {
   return str.startsWith('http://') || str.startsWith('https://') ? str : `https://${str}`;
 }
 
-export function getActiveSummary(profile, resumes, activeRole) {
-  if (activeRole === 'master' || !resumes[activeRole]) {
-    return profile.summary || '';
-  }
-  const cfg = resumes[activeRole];
-  if (cfg.summary_type === 'custom' && cfg.custom_summary_text) {
-    return cfg.custom_summary_text;
-  }
-  if (cfg.summary_type === 'preset' && cfg.summary_key) {
-    return profile.custom_summaries?.[cfg.summary_key] || profile.summary || '';
-  }
-  return profile.summary || '';
-}
-
 export function classifyProject(project) {
   const tags = (project.tags || []).map((t) => t.toLowerCase());
   const name = (project.name || '').toLowerCase();

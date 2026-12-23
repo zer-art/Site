@@ -23,14 +23,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          pixi run sync-github && pixi run sync-data && pixi run generate-all
+          pixi run sync-github && pixi run sync-data && pixi run publish-resume
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v6
         with:
           commit-message: "chore: update profile data"
           title: "Update Profile Data"
-          body: "Auto-generated PR to update `data/profile.yaml`, `src/data.json`, and resumes with latest GitHub data."
+          body: "Auto-generated PR to update `data/profile.yaml`, `website/src/data.json`, and `website/public/resume.pdf` with latest GitHub data."
           branch: "auto-profile-update"
           delete-branch: true
           base: "main"
